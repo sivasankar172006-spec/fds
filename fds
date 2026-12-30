@@ -1,0 +1,29 @@
+import matplotlib.pyplot as plt
+import numpy as np
+import seaborn as sns
+import pandas as pd
+np.random.seed(50)
+data={
+    "Maths":np.random.randint(50,100,10),
+    "Physics":np.random.randint(50,100,10),
+    "Chemistry":np.random.randint(50,100,10),
+    "Biology":np.random.randint(50,100,10)
+}
+df=pd.DataFrame(data)
+csv_path='student_marks.csv'
+df.to_csv(csv_path,index=False)
+data_array=np.loadtxt(csv_path,delimiter=',',skiprows=1)
+correlation_matrix=np.corrcoef(data_array,rowvar=False)
+print(correlation_matrix)
+Subjects=["Maths","Physics","Chemistry","Biology"]
+plt.figure(figsize=(8,6))
+sns.heatmap(
+    correlation_matrix,
+    annot=True,
+    cmap='inferno',
+    xticklabels=Subjects,
+    yticklabels=Subjects,
+    cbar=False,
+    fmt=".2f"
+)
+plt.show()
